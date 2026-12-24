@@ -1,0 +1,12 @@
+{
+  "name": "Σημειώσεις",
+  "short_name": "Σημειώσεις",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#101012",
+  "theme_color": "#101012",
+  "description": "Σημειώσεις — HyperOS Dark. Τοπική αποθήκευση, offline.",
+  "lang": "el",
+  "orientation": "portrait"
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101012">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Σημειώσεις">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="description" content="Σημειώσεις.">
+  <title>Σημειώσεις</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="upgrade.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="notesHome" class="screen home-screen">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">☷</div>
+        <div class="topbar-actions">
+          <button id="settingsBtn" class="round-btn" aria-label="Ρυθμίσεις">⚙</button>
+        </div>
+      </header>
+      <div class="home-heading">
+        <p class="section-kicker">ΠΡΟΣΩΠΙΚΟ</p>
+        <h1>Σημειώσεις</h1>
+      </div>
+      <label class="search-box" for="searchNotes"><span aria-hidden="true">⌕</span><input id="searchNotes" type="search" placeholder="Αναζήτηση στις σημειώσεις"></label>
+      <button id="openNoteBtn" class="note-card featured-note">
+        <div class="note-card-top"><span class="note-icon">✎</span><span class="note-date">Σήμερα · Προσωπική σημείωση</span></div>
+        <strong>Νέα σημείωση</strong>
+        <span class="note-preview">Σχέδιο και φωνητική αναζήτηση</span>
+        <span class="note-card-arrow">›</span>
+      </button>
+      <div class="home-footer"><span id="savedCount">Τα σχέδια και οι λέξεις σου αποθηκεύονται σε αυτή τη συσκευή.</span></div>
+      <button id="newNoteBtn" class="fab" aria-label="Νέα σημείωση">＋</button>
+    </section>
+
+    <section id="editorScreen" class="screen editor-screen hidden">
+      <header class="editor-topbar">
+        <button id="homeBtn" class="round-btn back-btn" aria-label="Πίσω στις σημειώσεις">‹</button>
+        <div class="editor-title-wrap"><span class="editor-kicker">ΣΗΜΕΙΩΣΗ</span><div class="editor-title-row"><h1 id="noteTitle">Χωρίς τίτλο</h1><button id="titleMicBtn" class="title-mic" type="button" aria-label="Ακρόαση λέξης-κλειδιού" title="Ακρόαση">.</button></div></div>
+        <button id="editorSettingsBtn" class="round-btn" aria-label="Περισσότερες επιλογές">⋮</button>
+      </header>
+      <div class="paper-meta"><span id="dateLabel"></span><span>Επεξεργασία</span></div>
+      <div class="paper" id="paper">
+        <canvas id="canvas" width="900" height="650" aria-label="Περιοχή σχεδίασης"></canvas>
+      </div>
+      <div class="editor-tools">
+        <button id="clearBtn" class="tool-button"><span>🗑</span><small>Καθαρισμός</small></button>
+        <button id="paletteBtn" class="tool-button palette-button" aria-label="Χρώμα μαρκαδόρου" aria-expanded="false" aria-controls="colorPalette"><span>🎨</span><small>Χρώμα</small></button>
+        <button id="saveDrawingBtn" class="tool-button"><span>↓</span><small>Εξαγωγή</small></button>
+        <div id="colorPalette" class="color-palette hidden" role="group" aria-label="Επιλογή χρώματος μαρκαδόρου">
+          <button class="color-swatch selected" type="button" data-color="#ffffff" style="--swatch:#ffffff" aria-label="Λευκό" aria-pressed="true"></button>
+          <button class="color-swatch" type="button" data-color="#ff5252" style="--swatch:#ff5252" aria-label="Κόκκινο" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#ff9800" style="--swatch:#ff9800" aria-label="Πορτοκαλί" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#ffeb3b" style="--swatch:#ffeb3b" aria-label="Κίτρινο" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#8bc34a" style="--swatch:#8bc34a" aria-label="Πράσινο" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#00bcd4" style="--swatch:#00bcd4" aria-label="Τιρκουάζ" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#2196f3" style="--swatch:#2196f3" aria-label="Μπλε" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#9c27b0" style="--swatch:#9c27b0" aria-label="Μωβ" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#e91e63" style="--swatch:#e91e63" aria-label="Ροζ" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#bdbdbd" style="--swatch:#bdbdbd" aria-label="Γκρι" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div id="result" class="result-line" aria-live="polite">Έτοιμο για σχεδίαση.</div>
+      <div class="gesture-zone" id="gestureZone" role="button" tabindex="0" aria-label="Κρυφή λειτουργία"></div>
+    </section>
+
+    <section id="settingsScreen" class="screen settings-screen hidden">
+      <header class="settings-topbar">
+        <button id="settingsBackBtn" class="round-btn back-btn" aria-label="Πίσω">‹</button>
+        <div><span class="editor-kicker">ΠΡΟΣΩΠΙΚΗ ΣΥΛΛΟΓΗ</span><h1>Λέξεις και σχέδια</h1></div>
+      </header>
+      <p class="settings-intro">Σύνδεσε πολλές λέξεις με το ίδιο σχέδιο. Όποια από αυτές πεις, θα εμφανιστεί η αντίστοιχη εικόνα.</p>
+      <div class="form-card">
+        <div class="form-heading"><span class="form-icon">✎</span><div><strong id="formTitle">Νέα αντιστοίχιση</strong><small>Ένα σχέδιο · πολλές λέξεις</small></div></div>
+        <label for="mappingFolderSelect">Φάκελος αποθήκευσης</label>
+        <select id="mappingFolderSelect" class="folder-select"><option value="">Χωρίς φάκελο</option></select>
+        <label for="keywords">Λέξεις-κλειδιά</label>
+        <textarea id="keywords" rows="3" placeholder="π.χ. αμάξι, μηχανάκι, αυτοκίνητο"></textarea>
+        <p class="field-help">Χώρισε τις λέξεις με κόμμα ή γράψε κάθε λέξη σε νέα γραμμή.</p>
+        <label>Σχέδιο που θα εμφανίζεται</label>
+        <div class="reveal-paper"><canvas id="revealCanvas" width="900" height="650" aria-label="Σχεδίασε την εικόνα αποκάλυψης"></canvas></div>
+        <div class="form-actions">
+          <button id="clearRevealBtn" class="soft-button">Καθαρισμός</button>
+          <label class="upload-button">Επιλογή εικόνας<input id="imageUpload" type="file" accept="image/*"></label>
+        </div>
+        <div class="save-actions">
+          <button id="addMappingBtn" class="save-button">Αποθήκευση</button>
+          <button id="cancelEditBtn" class="cancel-button hidden">Ακύρωση</button>
+        </div>
+      </div>
+      <section class="practice-panel">
+        <div class="folders-heading"><div><span class="editor-kicker">ΦΩΝΗ</span><h2>Αναγνώριση λέξεων</h2></div></div>
+        <div class="setting-toggle-row">
+          <div><strong>Αναγνώριση λέξεων-κλειδιών</strong><small>Συνεχής ακρόαση μέχρι να αναγνωριστεί μία λέξη-κλειδί. Χωρίς ήχους.</small></div>
+          <label class="switch" aria-label="Αναγνώριση λέξεων-κλειδιών"><input id="keywordRecognitionToggle" type="checkbox"><span class="switch-track"></span></label>
+        </div>
+        <p class="field-help">Η φωνητική αναγνώριση στο πρόγραμμα περιήγησης χρησιμοποιεί την υπηρεσία φωνής του συστήματος και χρειάζεται ίντερνετ. Εκτός σύνδεσης, σημειώσεις, σχέδια και φάκελοι λειτουργούν κανονικά.</p>
+      </section>
+      <section class="folders-panel">
+        <div class="folders-heading"><div><span class="editor-kicker">ΟΡΓΑΝΩΣΗ</span><h2>Οι φάκελοί μου</h2></div><button id="addFolderBtn" class="add-folder-btn" type="button">＋ Νέος φάκελος</button></div>
+        <div id="folderList" class="folder-list"></div>
+      </section>
+      <div class="saved-heading"><div><span class="editor-kicker">Η ΒΙΒΛΙΟΘΗΚΗ ΜΟΥ</span><h2 id="mappingHeading">Όλα τα σχέδια</h2></div><span id="mappingCount" class="count-pill">0</span></div>
+      <div id="mappingFilters" class="mapping-filters"><button type="button" class="filter-chip active" data-folder="all">Όλα</button><button type="button" class="filter-chip" data-folder="">Χωρίς φάκελο</button></div>
+      <div id="mappingList" class="mapping-list"></div>
+      <p class="storage-note">Οι αντιστοιχίσεις αποθηκεύονται τοπικά σε αυτή τη συσκευή.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

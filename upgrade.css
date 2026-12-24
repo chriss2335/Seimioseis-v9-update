@@ -1,0 +1,145 @@
+/* HyperOS Notes — Dark Edition overrides */
+:root{
+  color-scheme:dark;
+  --bg:#101012;--paper:#1c1c1f;--ink:#f3f3f4;--muted:#96969d;--line:#303035;
+  --soft:#242428;--accent:#ff8a32;--accent-soft:#382719;--danger:#e06b62;
+  --shadow:0 8px 28px rgba(0,0,0,.24);
+}
+html,body{background:#101012;color:#f3f3f4}
+.app-shell{background:#101012}
+.screen{background:#101012}
+.topbar,.editor-topbar,.settings-topbar{background:transparent}
+.brand-mark{background:#ff8a32;color:#171719}
+.round-btn{background:#252529;color:#f1f1f2}
+.section-kicker,.editor-kicker{color:#85858d}
+.home-heading h1,.editor-title-wrap h1,.settings-topbar h1{color:#f5f5f6}
+.search-box{background:#222226;color:#a6a6ad}
+.search-box input{color:#f3f3f4}
+.search-box input::placeholder{color:#77777f}
+.note-card{background:#1c1c20;color:#f4f4f5;border:1px solid #2b2b30;box-shadow:0 7px 22px #0005}
+.note-icon{background:#392719;color:#ff9a4c}
+.note-date,.note-preview,.note-card-arrow{color:#92929a}
+.home-footer{color:#777780}
+.fab{background:#ff8a32;color:#171719;box-shadow:0 8px 22px #0007}
+.paper-meta{color:#85858d}
+/* Black drawing sheet with a white marker, matching the dark interface. */
+.paper{background:#000;border:1px solid #38383d;border-radius:8px;box-shadow:0 4px 18px #0005;padding:6px;display:flex;flex:1;min-height:0;overflow:hidden}
+.paper canvas{width:100%;height:100%;aspect-ratio:auto;object-fit:fill;background:#000}
+.editor-screen{height:100vh;height:100dvh;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(88px + env(safe-area-inset-bottom));}
+.editor-topbar,.paper-meta{flex-shrink:0}
+.editor-topbar{height:58px}
+.paper-meta{padding-top:12px;padding-bottom:8px}
+.editor-tools{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:min(calc(100% - 28px),532px);height:58px;margin:0;padding:5px 12px;display:flex;align-items:center;justify-content:space-around;gap:8px;background:#242428;border:1px solid #38383e;border-radius:18px;box-shadow:0 8px 26px #0008}
+.tool-button{color:#eeeeef;min-width:88px;padding:4px 10px}
+.tool-button>span:first-child{color:#f0f0f1;font-size:19px}
+.tool-button small{color:#b4b4bb;font-size:10px}
+.mic-state{width:18px;height:18px;min-width:18px;opacity:0;display:grid;place-items:center;transition:opacity .15s ease}
+.mic-state.active{opacity:1}
+.mic-state i{display:block;width:5px;height:5px;border-radius:50%;background:#a7c58a;box-shadow:none}
+.mic-state small{display:none!important}
+.result-line{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));width:min(calc(100% - 36px),520px);min-height:18px;padding:3px 8px;color:#a0a0a7;background:#101012cc;border-radius:10px;font-size:11px;pointer-events:none}
+.gesture-zone{z-index:12;left:0;right:auto;bottom:0;width:58px;height:58px;background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;opacity:0;touch-action:none}
+.settings-intro,.field-help,.storage-note{color:#92929a}
+.form-card,.mapping-card{background:#1c1c20;border-color:#303036;box-shadow:0 5px 18px #0004}
+.form-icon{background:#392719;color:#ff9a4c}
+.form-card label:not(.upload-button){color:#e7e7e9}
+.form-card textarea{background:#121214;border-color:#36363c;color:#f2f2f3}
+.form-card textarea::placeholder{color:#777780}
+.reveal-paper{background:#000;border-color:#3a3a40}
+.soft-button,.upload-button,.cancel-button,.mapping-actions button{background:#2b2b30;color:#e5e5e7}
+.save-button{background:#ff8a32;color:#171719}
+.saved-heading h2{color:#f1f1f2}
+.count-pill,.keyword-chip{background:#2b2b30;color:#c3c3c9}
+.mapping-card img{background:#000}
+.mapping-info strong{color:#f0f0f2}
+.mapping-actions .delete-btn{background:#392221;color:#f18a82}
+.empty-state{border-color:#3a3a40;color:#92929a}
+.toast{background:#303035;color:#fff;box-shadow:0 5px 18px #0008}
+@media(max-height:650px){
+  .editor-topbar{height:50px;min-height:50px}
+  .paper-meta{padding-top:7px;padding-bottom:5px}
+  .editor-screen{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .editor-tools{height:54px}
+}
+.mic-state{position:absolute;right:72px;top:50%;transform:translateY(-50%)}
+
+/* Black paper and white drawing surface for both canvases. */
+.paper canvas,.reveal-paper canvas{background:#000}
+.mic-state{display:none!important}
+
+/* Compact drawing-colour picker, opened from its own toolbar button. */
+.editor-tools{position:fixed;}
+.palette-button{min-width:58px;padding-left:5px;padding-right:5px;}
+.palette-button>span:first-child{font-size:19px;line-height:22px;}
+.color-palette{position:absolute;right:8px;bottom:calc(100% + 10px);z-index:30;display:grid;grid-template-columns:repeat(5,30px);gap:10px;padding:13px;background:#29292e;border:1px solid #414148;border-radius:16px;box-shadow:0 10px 30px #0009;}
+.color-palette.hidden{display:none!important;}
+.color-swatch{width:30px;height:30px;padding:0;border:2px solid #ffffff30;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px #0002;}
+.color-swatch.selected{outline:2px solid #ff9a4c;outline-offset:3px;border-color:#fff;}
+.color-swatch:focus-visible{outline:2px solid #ff9a4c;outline-offset:3px;}
+@media(max-height:650px){.color-palette{gap:8px;padding:11px}.color-swatch{width:27px;height:27px}}
+
+/* v7 — user-managed folders */
+.folder-select,.move-folder-select{min-width:0;border:1px solid #3b3b42;border-radius:10px;background:#121214;color:#eee;padding:10px 11px;font-size:12px;max-width:100%;}
+.folder-select{width:100%;}
+.folders-panel{margin:24px 0 18px;padding:14px;background:#1a1a1e;border:1px solid #303036;border-radius:16px;}
+.folders-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+.folders-heading h2{color:#f1f1f2;font-size:18px;margin:4px 0 0;}
+.add-folder-btn{border:0;border-radius:10px;background:#ff8a32;color:#171719;padding:9px 11px;font-size:11px;font-weight:750;white-space:nowrap;}
+.folder-list{display:grid;gap:8px;}
+.folder-row{display:flex;align-items:center;gap:6px;padding:8px 9px;background:#242428;border:1px solid #34343a;border-radius:12px;}
+.folder-open{display:flex;align-items:center;gap:9px;flex:1;min-width:0;border:0;background:transparent;color:#eee;text-align:left;padding:3px;}
+.folder-emoji{font-size:19px;color:#ffad63;}
+.folder-name{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.folder-total{margin-left:auto;color:#9999a1;font-size:11px;padding:3px 7px;border-radius:20px;background:#333339;}
+.folder-action{border:0;border-radius:8px;background:#34343a;color:#c9c9cf;padding:7px 8px;font-size:9px;white-space:nowrap;}
+.folder-delete{color:#f18a82;background:#392221;}
+.folder-empty{color:#92929a;font-size:11px;padding:10px 2px;}
+.mapping-filters{display:flex;gap:7px;overflow-x:auto;padding:0 1px 10px;scrollbar-width:none;}
+.mapping-filters::-webkit-scrollbar{display:none;}
+.filter-chip{border:1px solid #38383e;border-radius:20px;background:#222226;color:#bdbdc4;padding:7px 11px;font-size:10px;white-space:nowrap;}
+.filter-chip.active{background:#ff8a32;border-color:#ff8a32;color:#171719;font-weight:750;}
+.move-folder-select{grid-column:1/-1;width:100%;padding:7px 9px;font-size:10px;}
+.mapping-actions{flex-wrap:wrap;}
+@media(max-width:390px){.folder-row{gap:4px}.folder-action{padding:7px 6px;font-size:8px}.add-folder-btn{padding:8px 9px;font-size:10px}}
+
+/* v8 practice controls */
+.practice-panel{margin:22px 0 20px;background:#fff;border:1px solid #eeece7;border-radius:18px;padding:15px;box-shadow:var(--shadow)}
+.practice-panel .folders-heading{margin:0 0 8px}
+.setting-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 1px;border-top:1px solid #f0eee9}
+.setting-toggle-row>div{min-width:0;display:grid;gap:4px}
+.setting-toggle-row strong{font-size:13px;font-weight:700;color:var(--ink)}
+.setting-toggle-row small{font-size:10px;line-height:1.45;color:#99968e}
+.switch{position:relative;display:inline-flex;flex:0 0 auto;width:46px;height:28px;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch-track{position:absolute;inset:0;border-radius:20px;background:#deddd7;transition:background .18s}
+.switch-track:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .18s}
+.switch input:checked+.switch-track{background:#262626}
+.switch input:checked+.switch-track:after{transform:translateX(18px)}
+.switch input:focus-visible+.switch-track{outline:2px solid var(--accent);outline-offset:3px}
+
+/* v9 — palette centred in the bottom bar, title mic, fullscreen, single toggle */
+/* 12. Full screen: fill the viewport, no extra top/bottom bars in the app itself. */
+html,body{height:100%;}
+.app-shell{min-height:100vh;min-height:100dvh;}
+.editor-screen{height:100vh;height:100dvh;}
+/* 4. Hidden small mic next to "Χωρίς τίτλο" — discreet until listening. */
+.editor-title-row{display:flex;align-items:center;gap:0;min-width:0;}
+.editor-title-row h1{flex:0 0 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.title-mic{flex:0 0 auto;width:8px;height:22px;padding:0;border:0;background:transparent;color:#f3f3f4;font-size:21px;font-weight:700;line-height:1;opacity:0;display:grid;place-items:center;cursor:pointer;}
+.title-mic.active{opacity:1;color:#f3f3f4;}
+.title-mic:disabled{opacity:0;cursor:default;}
+/* 1. Colour palette in the centre of the bottom bar. */
+.editor-tools{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;}
+.editor-tools #clearBtn{justify-self:start;}
+.editor-tools #paletteBtn{justify-self:center;}
+.editor-tools #saveDrawingBtn{justify-self:end;}
+.color-palette{left:50%!important;right:auto!important;transform:translateX(-50%);}
+/* 7+8. Single toggle panel — dark, like the rest of HyperOS Dark. */
+.practice-panel{background:#1c1c20!important;border-color:#303036!important;box-shadow:0 5px 18px #0004!important;}
+.practice-panel .setting-toggle-row{border-top:1px solid #303036;}
+.practice-panel .setting-toggle-row strong{color:#f3f3f4;}
+.practice-panel .setting-toggle-row small{color:#92929a;}
+.practice-panel .switch-track{background:#3a3a40;}
+.practice-panel .switch input:checked+.switch-track{background:#ff8a32;}
+.practice-panel .switch input:checked+.switch-track:after{transform:translateX(18px);}
+.practice-panel .field-help{color:#92929a;}
